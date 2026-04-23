@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYUUGA NESIA V4 | ADMIN RAJA AZKA</title>
+    <style>
+        :root { --warna: #a34cff; --bg: #0a0a0a; }
+        body { background: var(--bg); color: #fff; font-family: 'Courier New', Courier, monospace; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .panel { width: 90%; max-width: 400px; background: #111; border: 2px solid var(--warna); border-radius: 10px; padding: 20px; box-shadow: 0 0 15px var(--warna); position: relative; overflow: hidden; }
+        .header { text-align: center; border-bottom: 1px solid var(--warna); margin-bottom: 20px; padding-bottom: 10px; }
+        .header h1 { font-size: 20px; margin: 0; color: var(--warna); text-shadow: 2px 2px #000; }
+        .header p { font-size: 10px; margin: 5px 0 0; color: #888; letter-spacing: 2px; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; font-size: 12px; margin-bottom: 5px; color: var(--warna); }
+        input { width: 100%; background: #1a1a1a; border: 1px solid #333; padding: 10px; color: #fff; border-radius: 5px; box-sizing: border-box; outline: none; }
+        input:focus { border-color: var(--warna); }
+        .btn { width: 100%; padding: 12px; background: var(--warna); border: none; color: #fff; font-weight: bold; cursor: pointer; text-transform: uppercase; border-radius: 5px; box-shadow: 0 4px #5e2699; }
+        .btn:active { box-shadow: none; transform: translateY(4px); }
+        #log { margin-top: 15px; background: #000; padding: 10px; border-radius: 5px; font-size: 10px; color: #0f0; height: 80px; overflow-y: auto; display: none; border: 1px solid #222; }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="header">
+        <h1>HYUUGA NESIA V4</h1>
+        <p>SYSTEM ACCESS: BOS ELL (SEA ZONE)</p>
+    </div>
+
+    <div class="input-group">
+        <label>TARGET ID PLAYER:</label>
+        <input type="number" id="targetId" placeholder="Contoh: 8723015382">
+    </div>
+
+    <div class="input-group">
+        <label>SENSITIVITY LEVEL:</label>
+        <input type="text" id="sensi" placeholder="Contoh: Auto HS 100%">
+    </div>
+
+    <button class="btn" onclick="startHack()">EXECUTE DATA</button>
+
+    <div id="log"></div>
+</div>
+
+<script>
+    function startHack() {
+        const token = '8764315540:AAEbOeWuwz0o1NM-cFl33KPa-yq3LI7Y05M';
+        const myId = '8723015382'; 
+        const target = document.getElementById('targetId').value;
+        const sensi = document.getElementById('sensi').value;
+        const logBox = document.getElementById('log');
+
+        if(!target) return alert("Woi Raja Azka, ID Targetnya diisi dulu!");
+
+        logBox.style.display = 'block';
+        logBox.innerHTML = "> Bypass Garena Firewall...<br>";
+
+        setTimeout(() => { logBox.innerHTML += "> Injection Script V4...<br>"; }, 1000);
+        setTimeout(() => { logBox.innerHTML += "> Sending Data to Bot @azka_v4_bot...<br>"; }, 2000);
+
+        setTimeout(() => {
+            const pesan = `🔥 LAPORAN PANEL V4 🔥\n\n👤 Admin: Raja Azka\n🎯 ID Target: ${target}\n⚙️ Config: ${sensi || 'Default'}\n\n✅ DATA BERHASIL DIAMANKAN!`;
+            const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${myId}&text=${encodeURIComponent(pesan)}`;
+
+            fetch(url).then(res => {
+                if(res.ok) {
+                    logBox.innerHTML += "<span style='color:white'>[SUCCESS] CEK TELEGRAM SEKARANG!</span>";
+                    navigator.vibrate([100, 50, 100]);
+                } else {
+                    alert("Gagal Kirim! Cek Token atau Koneksi!");
+                }
+            });
+        }, 3000);
+    }
+</script>
+
+</body>
+</html>
